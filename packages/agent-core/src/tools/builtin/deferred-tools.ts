@@ -43,6 +43,7 @@ import type { GoalGraderFn } from './goal/update-goal';
 import { UpdateGoalTool } from './goal/update-goal';
 import { WriteGoalNoteTool } from './goal/write-goal-note';
 import { ImageGenerateTool } from './image/image-generate';
+import { promptSourcesFromHistory } from './image/prompt-fidelity';
 import { KnowledgeLookupTool } from './knowledge/knowledge-lookup';
 import {
   MemoryConsolidateApplyTool,
@@ -208,6 +209,7 @@ export const DEFERRED_GROUPS: readonly DeferredToolGroup[] = [
                 context.agent.screamHomeDir,
                 context.jian,
                 context.workspace,
+                { promptSources: () => promptSourcesFromHistory(context.agent.context.history) },
               ),
             ],
       ),

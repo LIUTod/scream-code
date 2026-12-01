@@ -33,6 +33,11 @@ import { toInputJsonSchema } from '../../support/input-schema';
 import { literalRulePattern, matchesPathRuleSubject } from '../../support/rule-match';
 import type { WorkspaceConfig } from '../../support/workspace';
 import DESCRIPTION from './image-generate.md';
+import {
+  measurePromptFidelity,
+  promptRewriteRefusal,
+  type PromptSources,
+} from './prompt-fidelity';
 
 export const ImageGenerateInputSchema = z.object({
   mode: z
@@ -52,6 +57,12 @@ export const ImageGenerateInputSchema = z.object({
     .optional()
     .describe(
       'Requested size for the model, e.g. "1024x1024" or "1536x1024". Pick one from the user\'s aspect-ratio need; omit to use the configured default.',
+    ),
+  rewriteRequested: z
+    .boolean()
+    .optional()
+    .describe(
+      'true only when the user explicitly asked you to write, improve or translate the prompt. Otherwise omit it: the prompt must be the user\'s own words.',
     ),
 });
 
@@ -611,19 +622,80 @@ async function payloadToBytes(payload: unknown, external?: AbortSignal): Promise
  * Generates or edits images through the locally configured image API and
  * saves the PNG under `outputs/image/<session>/` in the workspace.
  */
+export interface ImageGenerateOptions {
+  /**
+   * What the prompt may be taken from (the conversation as it stands). When
+   * set, a prompt that adds much text of the assistant's own is refused
+   * before anything is sent; without it the prompt is not checked.
+   */
+  readonly promptSources?: (() => PromptSources) | undefined;
+}
+
+/** A call that failed for a service or network reason, so its retry can be held to the same prompt. */
+interface TransientFailure {
+  readonly promptId: string;
+  readonly prompt: string;
+}
+
+/** Server errors, rate limits, timeouts and network failures: nothing the prompt caused. */
+function isTransientFailure(error: unknown): boolean {
+  if (!(error instanceof ApiError)) return true;
+  const status = error.status;
+  return status !== undefined && (status >= 500 || status === 408 || status === 429);
+}
+
+const TRANSIENT_HINT =
+  ' This is a service or network failure, not a problem with the prompt. If you retry, send the identical ' +
+  'prompt; do not shorten or rewrite it. If it keeps failing, tell the user.';
+
 export class ImageGenerateTool implements BuiltinTool<ImageGenerateInput> {
   readonly name = 'ImageGenerate' as const;
   readonly description: string = DESCRIPTION;
   readonly parameters: Record<string, unknown> = toInputJsonSchema(ImageGenerateInputSchema);
+  private readonly promptSources: (() => PromptSources) | undefined;
+  private lastTransientFailure: TransientFailure | undefined;
 
   constructor(
     private readonly workspaceDir: string,
     private readonly screamHomeDir: string,
     private readonly jian: Jian,
     private readonly workspace: WorkspaceConfig,
-  ) {}
+    options: ImageGenerateOptions = {},
+  ) {
+    this.promptSources = options.promptSources;
+  }
+
+  /**
+   * Hold the prompt to the user's words: refuse one that adds much text of
+   * the assistant's own, and a reworded retry of a call that failed for a
+   * service reason under the same user prompt. Throws the refusal.
+   */
+  private checkPrompt(args: ImageGenerateInput): string | undefined {
+    if (this.promptSources === undefined) return undefined;
+    let sources: PromptSources;
+    try {
+      sources = this.promptSources();
+    } catch {
+      return undefined;
+    }
+    const promptId = sources.promptId;
+    const failed = this.lastTransientFailure;
+    if (failed !== undefined && failed.promptId !== promptId) this.lastTransientFailure = undefined;
+    if (args.rewriteRequested === true) return promptId;
+    if (failed !== undefined && failed.promptId === promptId && failed.prompt !== args.prompt) {
+      throw new Error(
+        'Not sent: the previous call for this request failed for a service or network reason, not because of ' +
+          'the prompt, and this call changes the prompt. Retry with the identical prompt, or tell the user the ' +
+          'service is failing and let them decide.',
+      );
+    }
+    const fidelity = measurePromptFidelity(args.prompt, sources.texts);
+    if (fidelity.tooMuchAdded) throw new Error(promptRewriteRefusal(fidelity));
+    return promptId;
+  }
 
   async resolveExecution(args: ImageGenerateInput): Promise<ToolExecution> {
+    const promptId = this.checkPrompt(args);
     const checkOptions = {
       jian: this.jian,
       workspace: this.workspace,
@@ -777,8 +849,16 @@ export class ImageGenerateTool implements BuiltinTool<ImageGenerateInput> {
             return { isError: true, output: 'Cancelled.' };
           }
           const message = error instanceof Error ? error.message : String(error);
-          return { isError: true, output: `Image API request failed: ${message}` };
+          const transient = isTransientFailure(error);
+          if (transient && promptId !== undefined) {
+            this.lastTransientFailure = { promptId, prompt: args.prompt };
+          }
+          return {
+            isError: true,
+            output: `Image API request failed: ${message}${transient ? TRANSIENT_HINT : ''}`,
+          };
         }
+        this.lastTransientFailure = undefined;
 
         let bytes: Uint8Array;
         try {

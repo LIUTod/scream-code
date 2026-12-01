@@ -765,9 +765,22 @@ rendering).
   first (status line + first-dialog hint) so an overwrite never happens by
   surprise.
 - **Skill**: `packages/agent-core/src/skill/builtin/image.{md,ts}` — trigger
-  words, five-element prompt refinement, mode selection (new / edit /
-  continue), unconfigured → guide `/config image` then continue the original
-  request without making the user repeat it.
+  words, the user's prompt passed through as written (only size / mode are
+  the model's to decide), mode selection (new / edit / continue), unconfigured
+  → guide `/config image` then continue the original request without making
+  the user repeat it.
+- **Prompt fidelity** (`tools/builtin/image/prompt-fidelity.ts`): the skill's
+  "pass it through" is enforced by the tool, not left to the model. Before
+  approval, the prompt is matched against the conversation in 4-token runs
+  (a CJK character or a word is a token; case, width and punctuation ignored).
+  Sources: user messages (not injections), tool results, and assistant text
+  from before the current user prompt — the current reply is not a source, so
+  writing a spec out first does not launder it. Added text over
+  max(6 chars, 15%) is refused with the added stretches quoted;
+  `rewriteRequested: true` (only when the user asked for a rewrite) skips the
+  check. After a 5xx / 408 / 429 / network failure, a changed prompt under the
+  same user prompt is refused (shortening is rewriting too) until the user
+  writes again. Tools built without `promptSources` skip both checks.
 - **Tool**: `packages/agent-core/src/tools/builtin/image/image-generate.ts` —
   `ImageGenerate`, main-agent-only (mounted in `agent/tool/index.ts`,
   whitelisted in `profile/default/agent.yaml`, cataloged in `WRITE_TOOLS`,

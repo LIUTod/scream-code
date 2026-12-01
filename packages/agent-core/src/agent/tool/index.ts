@@ -29,6 +29,7 @@ import {
   type DeferredToolGroupName,
   jobTools,
 } from '../../tools/builtin/deferred-tools';
+import { promptSourcesFromHistory } from '../../tools/builtin/image/prompt-fidelity';
 import { LspTool } from '../../tools/builtin/lsp-tool';
 import { LspRegistry } from '../../lsp/registry';
 import type { GoalGraderFn } from '../../tools/builtin/goal/update-goal';
@@ -1562,7 +1563,9 @@ export class ToolManager {
         !deferConstruction &&
           this.agent.type === 'main' &&
           this.agent.screamHomeDir !== undefined &&
-          new b.ImageGenerateTool(cwd, this.agent.screamHomeDir, jian, workspace),
+          new b.ImageGenerateTool(cwd, this.agent.screamHomeDir, jian, workspace, {
+            promptSources: () => promptSourcesFromHistory(this.agent.context.history),
+          }),
         // Inspecting own assets is a main-agent concern.
         !deferConstruction && this.agent.type === 'main' && new b.InspectOwnAssetsTool(this.agent),
         this.agent.skills?.registry.listInvocableSkills().length &&

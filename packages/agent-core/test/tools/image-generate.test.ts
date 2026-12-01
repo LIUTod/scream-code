@@ -605,3 +605,69 @@ describe('edit / continue modes', () => {
     expect(body['model']).toBe('gpt-image-2');
   });
 });
+
+describe('prompt held to the user words', () => {
+  function toolWith(sources: { texts: string[]; promptId?: string }): ImageGenerateTool {
+    const jian = {
+      pathClass: () => 'posix',
+      gethome: () => home,
+      realpath: async (path: string) => path,
+    } as unknown as Jian;
+    const workspace: WorkspaceConfig = { workspaceDir: work, additionalDirs: [] };
+    return new ImageGenerateTool(work, home, jian, workspace, { promptSources: () => sources });
+  }
+
+  async function runWith(tool: ImageGenerateTool, args: ImageGenerateInput): Promise<ExecutableToolResult> {
+    return executeTool(tool, { turnId: 't1', toolCallId: 'call_1', args, signal });
+  }
+
+  const USER = '做一张竖版海报，主标题『春日特惠』，副标题『全场五折』';
+  const SPEC = '竖版海报，主色值 #FF6A00 渐变，三列九宫格布局，主标题字号 72pt 加粗，玻璃拟态卡片，主标题春日特惠，副标题全场五折';
+
+  it('refuses a prompt the assistant wrote around the user words before sending anything', async () => {
+    await writeConfig();
+    const calls = stubFetch([jsonResponse({ data: [{ b64_json: PNG_B64 }] })]);
+    const result = await runWith(toolWith({ texts: [USER], promptId: 'm1' }), { mode: 'new', prompt: SPEC });
+    expect(result.isError).toBe(true);
+    expect(outputText(result)).toContain('rewriteRequested');
+    expect(calls).toHaveLength(0);
+  });
+
+  it('sends the user words, and a rewrite the user asked for', async () => {
+    await writeConfig();
+    const calls = stubFetch([() => jsonResponse({ data: [{ b64_json: PNG_B64 }] })]);
+    const tool = toolWith({ texts: [USER], promptId: 'm1' });
+    expect((await runWith(tool, { mode: 'new', prompt: USER })).isError).toBe(false);
+    expect((await runWith(tool, { mode: 'new', prompt: SPEC, rewriteRequested: true })).isError).toBe(false);
+    expect(calls).toHaveLength(2);
+    expect(bodyText(callAt(calls, 1))).toContain('FF6A00');
+  });
+
+  it('holds a retry after a server error to the same prompt until the user writes again', async () => {
+    await writeConfig();
+    let failing = true;
+    const calls = stubFetch([
+      () =>
+        failing
+          ? jsonResponse({ error: { message: 'bad gateway' } }, 502)
+          : jsonResponse({ data: [{ b64_json: PNG_B64 }] }),
+    ]);
+    const sources = { texts: [`${USER}，再加一句『限时三天』`], promptId: 'm1' };
+    const tool = toolWith(sources);
+    const full = `${USER}，再加一句『限时三天』`;
+
+    const failed = await runWith(tool, { mode: 'new', prompt: full });
+    expect(failed.isError).toBe(true);
+    expect(outputText(failed)).toContain('identical prompt');
+    const sentBefore = calls.length;
+
+    const shortened = await runWith(tool, { mode: 'new', prompt: USER });
+    expect(shortened.isError).toBe(true);
+    expect(outputText(shortened)).toMatch(/identical prompt/);
+    expect(calls.length).toBe(sentBefore);
+
+    sources.promptId = 'm2';
+    failing = false;
+    expect((await runWith(tool, { mode: 'new', prompt: USER })).isError).toBe(false);
+  });
+});
