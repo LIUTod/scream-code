@@ -770,13 +770,18 @@ rendering).
   → guide `/config image` then continue the original request without making
   the user repeat it.
 - **Prompt fidelity** (`tools/builtin/image/prompt-fidelity.ts`): the skill's
-  "pass it through" is enforced by the tool, not left to the model. Before
-  approval, the prompt is matched against the conversation in 4-token runs
-  (a CJK character or a word is a token; case, width and punctuation ignored).
-  Sources: user messages (not injections), tool results, and assistant text
+  "pass it through" is enforced by the tool, not left to the model.
+  `resolveExecution` returns an error result (no approval, nothing sent) when
+  the prompt, matched against the conversation in 4-token runs (a CJK
+  character or a run of other letters/digits is a token — a run stops at CJK;
+  case, width and punctuation ignored), adds over max(6 chars, 15%) of text
+  not found in the sources; the added stretches are quoted. Sources: the
+  user's own messages, the *arguments* of a slash-invoked skill (never the
+  skill text), cron prompts, compaction summaries, tool results except
+  ImageGenerate's own (its refusals quote the added text), and assistant text
   from before the current user prompt — the current reply is not a source, so
-  writing a spec out first does not launder it. Added text over
-  max(6 chars, 15%) is refused with the added stretches quoted;
+  writing a spec out first does not launder it. Reminders, hook output,
+  notifications and model-invoked skills are not sources.
   `rewriteRequested: true` (only when the user asked for a rewrite) skips the
   check. After a 5xx / 408 / 429 / network failure, a changed prompt under the
   same user prompt is refused (shortening is rewriting too) until the user

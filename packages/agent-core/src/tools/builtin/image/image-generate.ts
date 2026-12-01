@@ -668,34 +668,38 @@ export class ImageGenerateTool implements BuiltinTool<ImageGenerateInput> {
   /**
    * Hold the prompt to the user's words: refuse one that adds much text of
    * the assistant's own, and a reworded retry of a call that failed for a
-   * service reason under the same user prompt. Throws the refusal.
+   * service reason under the same user prompt.
    */
-  private checkPrompt(args: ImageGenerateInput): string | undefined {
-    if (this.promptSources === undefined) return undefined;
+  private checkPrompt(args: ImageGenerateInput): { promptId?: string | undefined; refusal?: string } {
+    if (this.promptSources === undefined) return {};
     let sources: PromptSources;
     try {
       sources = this.promptSources();
     } catch {
-      return undefined;
+      return {};
     }
     const promptId = sources.promptId;
     const failed = this.lastTransientFailure;
     if (failed !== undefined && failed.promptId !== promptId) this.lastTransientFailure = undefined;
-    if (args.rewriteRequested === true) return promptId;
+    if (args.rewriteRequested === true) return { promptId };
     if (failed !== undefined && failed.promptId === promptId && failed.prompt !== args.prompt) {
-      throw new Error(
-        'Not sent: the previous call for this request failed for a service or network reason, not because of ' +
-          'the prompt, and this call changes the prompt. Retry with the identical prompt, or tell the user the ' +
-          'service is failing and let them decide.',
-      );
+      return {
+        promptId,
+        refusal:
+          'Not sent: the previous call for this request failed for a service or network reason, not because ' +
+          'of the prompt, and this call changes the prompt. Retry with the identical prompt, or tell the user ' +
+          'the service is failing and let them decide.',
+      };
     }
     const fidelity = measurePromptFidelity(args.prompt, sources.texts);
-    if (fidelity.tooMuchAdded) throw new Error(promptRewriteRefusal(fidelity));
-    return promptId;
+    if (fidelity.tooMuchAdded) return { promptId, refusal: promptRewriteRefusal(fidelity) };
+    return { promptId };
   }
 
   async resolveExecution(args: ImageGenerateInput): Promise<ToolExecution> {
-    const promptId = this.checkPrompt(args);
+    // Refused before the approval prompt: a call that will not be sent asks nothing.
+    const { promptId, refusal } = this.checkPrompt(args);
+    if (refusal !== undefined) return { isError: true, output: refusal };
     const checkOptions = {
       jian: this.jian,
       workspace: this.workspace,

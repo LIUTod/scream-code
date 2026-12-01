@@ -48,6 +48,12 @@ describe('measurePromptFidelity', () => {
     expect(refusal).toContain('FF6A00');
   });
 
+  it('splits letters and digits from CJK written next to them', () => {
+    const user = '海报卖点：6. 120Hz高刷屏 7. 双扬声器';
+    expect(measurePromptFidelity('120Hz 高刷屏，双扬声器', [user]).tooMuchAdded).toBe(false);
+    expect(measurePromptFidelity('主色值#FF6A00渐变，120Hz高刷屏', [user]).added.join(' ')).toContain('FF6A00');
+  });
+
   it('flags a translation of the user words', () => {
     const fidelity = measurePromptFidelity('An orange cat holding an umbrella in the rain', ['画一只在雨中撑伞的橘猫']);
     expect(fidelity.tooMuchAdded).toBe(true);
