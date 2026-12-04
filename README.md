@@ -69,7 +69,7 @@ Desktop installers are attached to each release on the [Releases](https://github
 **What to install first**
 
 - **Command line**: [Node.js](https://nodejs.org/en/download) **22.19 or newer** (check with `node -v`), and [Git](https://git-scm.com/downloads) — background coding works in git worktrees and the self-review keeps its change history in git.
-- **Desktop app**: nothing else is needed to run it (it carries its own runtime). [Git](https://git-scm.com/downloads) is recommended for the same reasons.
+- **Desktop app**: nothing else is needed to run it (it carries its own runtime, and the browser tools the agent uses ship with it). [Git](https://git-scm.com/downloads) is recommended for the same reasons; on a Mac without the developer tools the app skips the git features instead of asking to install them.
 
 **macOS: install with one command** (recommended). It downloads the latest release, installs SC CODE into Applications and opens it — no security prompt to get past:
 
