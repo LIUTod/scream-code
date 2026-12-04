@@ -62,7 +62,7 @@ SC CODE（Scream Code）有命令行和桌面应用两种形态。两者用同�
 | **命令行** | `npm install -g scream-code` | macOS、Windows、Linux（Node.js >= 22.19） |
 | **macOS 桌面版** | [`SCCODE-V<版本>-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/latest) | Apple 芯片 |
 | **Windows 桌面版** | [`SCCODE-V<版本>-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/latest) | Windows 10 / 11，x64 |
-| **Linux 桌面版** | [`SCCODE-V<版本>-LINUX.AppImage` / `.deb`](https://github.com/LIUTod/scream-code/releases/latest) | x64 |
+| **Linux 桌面版** | [`SCCODE-V<版本>-LINUX.deb`](https://github.com/LIUTod/scream-code/releases/latest) | Debian / Ubuntu，x64 |
 
 桌面版安装包随每个版本发布在 [Releases](https://github.com/LIUTod/scream-code/releases) 页面。
 
