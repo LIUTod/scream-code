@@ -55,7 +55,7 @@
 
 ### Download
 
-SC CODE (Scream Code) comes as a command line and as a desktop app. Both use the same engine, the same `~/.scream-code` home and the same version number, so sessions, memory, skills and the background service are shared between them.
+SC CODE (Scream Code) comes as a command line and as a desktop app. Both use the same engine and the same `~/.scream-code` home, so sessions, memory, skills and the background service are shared between them.
 
 | | Get it | Runs on |
 | --- | --- | --- |
