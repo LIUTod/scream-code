@@ -60,7 +60,7 @@ SC CODE（Scream Code）有命令行和桌面应用两种形态。两者用同�
 | | 获取 | 运行环境 |
 | --- | --- | --- |
 | **命令行** | `npm install -g scream-code` | macOS、Windows、Linux（Node.js >= 22.19） |
-| **macOS 桌面版** | [`SCCODE-V<版本>-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/latest) | Apple 芯片 |
+| **macOS 桌面版** | 一行命令，见下方（或 [`SCCODE-V<版本>-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/latest)） | Apple 芯片 |
 | **Windows 桌面版** | [`SCCODE-V<版本>-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/latest) | Windows 10 / 11，x64 |
 | **Linux 桌面版** | [`SCCODE-V<版本>-LINUX.deb`](https://github.com/LIUTod/scream-code/releases/latest) | Debian / Ubuntu，x64 |
 
@@ -71,8 +71,14 @@ SC CODE（Scream Code）有命令行和桌面应用两种形态。两者用同�
 - **命令行**：[Node.js](https://nodejs.org/zh-cn/download) **22.19 或更新**（用 `node -v` 查看），以及 [Git](https://git-scm.com/downloads)——后台改代码用 git worktree，自查的改动历史也存在 git 里。
 - **桌面版**：运行本身不需要另装任何东西（自带运行环境）；同样建议装 [Git](https://git-scm.com/downloads)。
 
+**macOS：一行命令安装**（推荐）：下载最新版本、装进“应用程序”并打开，不会弹出安全提示：
+
+```bash
+curl -fsSL https://github.com/LIUTod/scream-code/releases/latest/download/install-mac.sh | bash
+```
+
 > [!NOTE]
-> 桌面版暂未经过平台厂商签名。macOS 第一次打开时请右键选择**打开**（或执行 `xattr -dr com.apple.quarantine "/Applications/SC CODE.app"`）；Windows 若弹出 SmartScreen，请点**更多信息 → 仍要运行**。
+> 桌面版暂未经过平台厂商签名。用上面的命令安装不会被 macOS 拦下；从浏览器下载的 `.dmg` 第一次打开需要在“系统设置 → 隐私与安全性”里允许一次。Windows 若弹出 SmartScreen，请点**更多信息 → 仍要运行**。
 
 ---
 

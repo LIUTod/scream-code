@@ -60,7 +60,7 @@ SC CODE (Scream Code) comes as a command line and as a desktop app. Both use the
 | | Get it | Runs on |
 | --- | --- | --- |
 | **Command line** | `npm install -g scream-code` | macOS, Windows, Linux (Node.js >= 22.19) |
-| **macOS desktop** | [`SCCODE-V<version>-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/latest) | Apple silicon |
+| **macOS desktop** | one command, below (or [`SCCODE-V<version>-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/latest)) | Apple silicon |
 | **Windows desktop** | [`SCCODE-V<version>-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/latest) | Windows 10 / 11, x64 |
 | **Linux desktop** | [`SCCODE-V<version>-LINUX.deb`](https://github.com/LIUTod/scream-code/releases/latest) | Debian / Ubuntu, x64 |
 
@@ -71,8 +71,14 @@ Desktop installers are attached to each release on the [Releases](https://github
 - **Command line**: [Node.js](https://nodejs.org/en/download) **22.19 or newer** (check with `node -v`), and [Git](https://git-scm.com/downloads) — background coding works in git worktrees and the self-review keeps its change history in git.
 - **Desktop app**: nothing else is needed to run it (it carries its own runtime). [Git](https://git-scm.com/downloads) is recommended for the same reasons.
 
+**macOS: install with one command** (recommended). It downloads the latest release, installs SC CODE into Applications and opens it — no security prompt to get past:
+
+```bash
+curl -fsSL https://github.com/LIUTod/scream-code/releases/latest/download/install-mac.sh | bash
+```
+
 > [!NOTE]
-> The desktop builds are not yet signed by a platform vendor. On macOS, open it the first time with right-click → **Open** (or run `xattr -dr com.apple.quarantine "/Applications/SC CODE.app"`); on Windows, choose **More info → Run anyway** if SmartScreen asks.
+> The desktop builds are not yet signed by a platform vendor. The command above avoids the macOS prompt; the `.dmg` opened from a browser download asks to be allowed once in System Settings → Privacy & Security. On Windows, choose **More info → Run anyway** if SmartScreen asks.
 
 ---
 
