@@ -18,7 +18,12 @@
 
 <p align="center">
   <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a>
+  <a href="README.zh.md">简体中文</a> |
+  <b><a href="#下载">下载</a></b>：
+  <a href="#安装">命令行</a> ·
+  <a href="https://github.com/LIUTod/scream-code/releases/latest">macOS</a> ·
+  <a href="https://github.com/LIUTod/scream-code/releases/latest">Windows</a> ·
+  <a href="https://github.com/LIUTod/scream-code/releases/latest">Linux</a>
 </p>
 
 ### ❤️赞助商
@@ -60,6 +65,11 @@ SC CODE（Scream Code）有命令行和桌面应用两种形态。两者用同�
 | **Linux 桌面版** | [`SC-CODE-<版本>-x86_64.AppImage` / `sc-code_<版本>_amd64.deb`](https://github.com/LIUTod/scream-code/releases/latest) | x64 |
 
 桌面版安装包随每个版本发布在 [Releases](https://github.com/LIUTod/scream-code/releases) 页面。
+
+**需要先装什么**
+
+- **命令行**：[Node.js](https://nodejs.org/zh-cn/download) **22.19 或更新**（用 `node -v` 查看），以及 [Git](https://git-scm.com/downloads)——后台改代码用 git worktree，自查的改动历史也存在 git 里。
+- **桌面版**：运行本身不需要另装任何东西（自带运行环境）；同样建议装 [Git](https://git-scm.com/downloads)。
 
 > [!NOTE]
 > 桌面版暂未经过平台厂商签名。macOS 第一次打开时请右键选择**打开**（或执行 `xattr -dr com.apple.quarantine "/Applications/SC CODE.app"`）；Windows 若弹出 SmartScreen，请点**更多信息 → 仍要运行**。

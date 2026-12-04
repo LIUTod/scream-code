@@ -18,7 +18,12 @@
 
 <p align="center">
   <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a>
+  <a href="README.zh.md">简体中文</a> |
+  <b><a href="#download">Download</a></b>:
+  <a href="#installation">CLI</a> ·
+  <a href="https://github.com/LIUTod/scream-code/releases/latest">macOS</a> ·
+  <a href="https://github.com/LIUTod/scream-code/releases/latest">Windows</a> ·
+  <a href="https://github.com/LIUTod/scream-code/releases/latest">Linux</a>
 </p>
 
 ### ❤️Sponsor
@@ -60,6 +65,11 @@ SC CODE (Scream Code) comes as a command line and as a desktop app. Both use the
 | **Linux desktop** | [`SC-CODE-<version>-x86_64.AppImage` / `sc-code_<version>_amd64.deb`](https://github.com/LIUTod/scream-code/releases/latest) | x64 |
 
 Desktop installers are attached to each release on the [Releases](https://github.com/LIUTod/scream-code/releases) page.
+
+**What to install first**
+
+- **Command line**: [Node.js](https://nodejs.org/en/download) **22.19 or newer** (check with `node -v`), and [Git](https://git-scm.com/downloads) — background coding works in git worktrees and the self-review keeps its change history in git.
+- **Desktop app**: nothing else is needed to run it (it carries its own runtime). [Git](https://git-scm.com/downloads) is recommended for the same reasons.
 
 > [!NOTE]
 > The desktop builds are not yet signed by a platform vendor. On macOS, open it the first time with right-click → **Open** (or run `xattr -dr com.apple.quarantine "/Applications/SC CODE.app"`); on Windows, choose **More info → Run anyway** if SmartScreen asks.
