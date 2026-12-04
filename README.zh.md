@@ -69,7 +69,7 @@ SC CODE（Scream Code）有命令行和桌面应用两种形态。两者用同�
 **需要先装什么**
 
 - **命令行**：[Node.js](https://nodejs.org/zh-cn/download) **22.19 或更新**（用 `node -v` 查看），以及 [Git](https://git-scm.com/downloads)——后台改代码用 git worktree，自查的改动历史也存在 git 里。
-- **桌面版**：运行本身不需要另装任何东西（自带运行环境）；同样建议装 [Git](https://git-scm.com/downloads)。
+- **桌面版**：运行本身不需要另装任何东西（自带运行环境，Agent 用的浏览器工具也随应用自带）；同样建议装 [Git](https://git-scm.com/downloads)，没装开发者工具的 Mac 上应用会跳过 Git 相关功能，不会弹窗要求安装。
 
 **macOS：一行命令安装**（推荐）：下载最新版本、装进“应用程序”并打开，不会弹出安全提示：
 
