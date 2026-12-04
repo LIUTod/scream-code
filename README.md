@@ -1,6 +1,9 @@
 <p align="center">
   <a href="https://scream.chat">
-    <img width="280" alt="Scream Code" src="assets/logo-v2.svg" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dots-dark.svg" />
+      <img width="480" alt="SC CODE" src="assets/logo-dots-light.svg" />
+    </picture>
   </a>
 </p>
 
@@ -8,6 +11,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/scream-code"><img alt="npm" src="https://img.shields.io/npm/v/scream-code?style=flat-square&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/LIUTod/scream-code/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/LIUTod/scream-code?style=flat-square&logo=github&label=release" /></a>
   <a href="https://github.com/LIUTod/scream-code/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/LIUTod/scream-code?style=flat-square&logo=github" /></a>
   <a href="https://github.com/LIUTod/scream-code/blob/main/LICENSE"><img alt="license" src="https://img.shields.io/github/license/LIUTod/scream-code?style=flat-square" /></a>
 </p>
@@ -41,6 +45,24 @@
 </table>
 
 </details>
+
+---
+
+### Download
+
+SC CODE (Scream Code) comes as a command line and as a desktop app. Both use the same engine, the same `~/.scream-code` home and the same version number, so sessions, memory, skills and the background service are shared between them.
+
+| | Get it | Runs on |
+| --- | --- | --- |
+| **Command line** | `npm install -g scream-code` | macOS, Windows, Linux (Node.js >= 22.19) |
+| **macOS desktop** | [`SC-CODE-<version>-arm64.dmg`](https://github.com/LIUTod/scream-code/releases/latest) | Apple silicon |
+| **Windows desktop** | [`SC-CODE-Setup-<version>-x64.exe`](https://github.com/LIUTod/scream-code/releases/latest) | Windows 10 / 11, x64 |
+| **Linux desktop** | [`SC-CODE-<version>-x86_64.AppImage` / `sc-code_<version>_amd64.deb`](https://github.com/LIUTod/scream-code/releases/latest) | x64 |
+
+Desktop installers are attached to each release on the [Releases](https://github.com/LIUTod/scream-code/releases) page.
+
+> [!NOTE]
+> The desktop builds are not yet signed by a platform vendor. On macOS, open it the first time with right-click → **Open** (or run `xattr -dr com.apple.quarantine "/Applications/SC CODE.app"`); on Windows, choose **More info → Run anyway** if SmartScreen asks.
 
 ---
 

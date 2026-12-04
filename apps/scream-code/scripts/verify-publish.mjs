@@ -34,7 +34,7 @@ if (!existsSync(srcReadme)) {
 }
 // The package copy sits one directory deeper than the repo root, so
 // repo-relative links would 404 on npmjs.com. Rewrite `docs/...` links and
-// `assets/...` images (logo, sponsor) to absolute GitHub URLs while copying.
+// `assets/...` images (logo and its dark source, sponsor) to absolute GitHub URLs while copying.
 const repoUrl = String(pkg.repository?.url ?? '')
   .replace(/^git\+/, '')
   .replace(/\.git$/, '');
@@ -47,7 +47,9 @@ writeFileSync(
     ? readmeSource
     : readmeSource
         .replaceAll('](docs/', `](${docsBase}/docs/`)
-        .replaceAll('src="assets/', `src="${rawBase}/assets/`),
+        .replaceAll('src="assets/', `src="${rawBase}/assets/`)
+        // The logo is a <picture> with a dark-theme <source>: its srcset is a repo-relative path too.
+        .replaceAll('srcset="assets/', `srcset="${rawBase}/assets/`),
 );
 console.log('[verify-publish] Synced README.md from repo root to package dir.');
 

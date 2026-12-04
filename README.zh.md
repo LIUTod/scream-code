@@ -1,6 +1,9 @@
 <p align="center">
   <a href="https://scream.chat">
-    <img width="280" alt="Scream Code" src="assets/logo-v2.svg" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dots-dark.svg" />
+      <img width="480" alt="SC CODE" src="assets/logo-dots-light.svg" />
+    </picture>
   </a>
 </p>
 
@@ -8,6 +11,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/scream-code"><img alt="npm" src="https://img.shields.io/npm/v/scream-code?style=flat-square&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/LIUTod/scream-code/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/LIUTod/scream-code?style=flat-square&logo=github&label=release" /></a>
   <a href="https://github.com/LIUTod/scream-code/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/LIUTod/scream-code?style=flat-square&logo=github" /></a>
   <a href="https://github.com/LIUTod/scream-code/blob/main/LICENSE"><img alt="license" src="https://img.shields.io/github/license/LIUTod/scream-code?style=flat-square" /></a>
 </p>
@@ -41,6 +45,24 @@
 </table>
 
 </details>
+
+---
+
+### 下载
+
+SC CODE（Scream Code）有命令行和桌面应用两种形态。两者用同一个引擎、同一个 `~/.scream-code` 家目录、同一个版本号：会话、记忆、技能和后台服务彼此共用。
+
+| | 获取 | 运行环境 |
+| --- | --- | --- |
+| **命令行** | `npm install -g scream-code` | macOS、Windows、Linux（Node.js >= 22.19） |
+| **macOS 桌面版** | [`SC-CODE-<版本>-arm64.dmg`](https://github.com/LIUTod/scream-code/releases/latest) | Apple 芯片 |
+| **Windows 桌面版** | [`SC-CODE-Setup-<版本>-x64.exe`](https://github.com/LIUTod/scream-code/releases/latest) | Windows 10 / 11，x64 |
+| **Linux 桌面版** | [`SC-CODE-<版本>-x86_64.AppImage` / `sc-code_<版本>_amd64.deb`](https://github.com/LIUTod/scream-code/releases/latest) | x64 |
+
+桌面版安装包随每个版本发布在 [Releases](https://github.com/LIUTod/scream-code/releases) 页面。
+
+> [!NOTE]
+> 桌面版暂未经过平台厂商签名。macOS 第一次打开时请右键选择**打开**（或执行 `xattr -dr com.apple.quarantine "/Applications/SC CODE.app"`）；Windows 若弹出 SmartScreen，请点**更多信息 → 仍要运行**。
 
 ---
 
