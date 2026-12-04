@@ -60,9 +60,9 @@ SC CODE (Scream Code) comes as a command line and as a desktop app. Both use the
 | | Get it | Runs on |
 | --- | --- | --- |
 | **Command line** | `npm install -g scream-code` | macOS, Windows, Linux (Node.js >= 22.19) |
-| **macOS desktop** | [`SC-CODE-<version>-arm64.dmg`](https://github.com/LIUTod/scream-code/releases/latest) | Apple silicon |
-| **Windows desktop** | [`SC-CODE-Setup-<version>-x64.exe`](https://github.com/LIUTod/scream-code/releases/latest) | Windows 10 / 11, x64 |
-| **Linux desktop** | [`SC-CODE-<version>-x86_64.AppImage` / `sc-code_<version>_amd64.deb`](https://github.com/LIUTod/scream-code/releases/latest) | x64 |
+| **macOS desktop** | [`SCCODE-V<version>-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/latest) | Apple silicon |
+| **Windows desktop** | [`SCCODE-V<version>-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/latest) | Windows 10 / 11, x64 |
+| **Linux desktop** | [`SCCODE-V<version>-LINUX.AppImage` / `.deb`](https://github.com/LIUTod/scream-code/releases/latest) | x64 |
 
 Desktop installers are attached to each release on the [Releases](https://github.com/LIUTod/scream-code/releases) page.
 
