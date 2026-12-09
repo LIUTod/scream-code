@@ -54,8 +54,17 @@ export interface McpRecommendation {
   name: string;
   displayName: string;
   description: string;
-  command: string;
-  args: string[];
+  /** Stdio launch command; absent for remote (HTTP) recommendations. */
+  command?: string;
+  /** Stdio launch args; absent for remote (HTTP) recommendations. */
+  args?: string[];
+  /** Remote server URL; when set the recommendation is an HTTP server. */
+  url?: string;
+  /**
+   * Env var holding the remote server's bearer token. The token itself is
+   * looked up from the environment at connection time, never persisted.
+   */
+  bearerTokenEnvVar?: string;
   /** If true, only available on macOS */
   macOnly?: boolean;
   /** Environment variables for the MCP server. {INSTALL_DIR} is replaced with the clone path. */
@@ -116,6 +125,14 @@ function getRecommended(): McpRecommendation[] {
       gitUrl: 'https://github.com/LIUTod/scream-life.git',
       capabilities: ['memory'],
     },
+    {
+      name: 'floo',
+      displayName: 'Floo',
+      description:
+        'Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP',
+      url: 'https://api.getfloo.com/mcp',
+      bearerTokenEnvVar: 'FLOO_KEY',
+    },
   ];
 }
 
@@ -132,11 +149,11 @@ export function resolveRecommendationArgs(
   installDir: string,
 ): { args: string[]; env?: Record<string, string> } {
   if (rec.gitUrl === undefined) {
-    return { args: [...rec.args], ...(rec.env === undefined ? {} : { env: rec.env }) };
+    return { args: [...(rec.args ?? [])], ...(rec.env === undefined ? {} : { env: rec.env }) };
   }
   const replace = (value: string): string => value.replaceAll('{INSTALL_DIR}', installDir);
   return {
-    args: rec.args.map(replace),
+    args: (rec.args ?? []).map(replace),
     ...(rec.env === undefined
       ? {}
       : { env: Object.fromEntries(Object.entries(rec.env).map(([k, v]) => [k, replace(v)])) }),
@@ -346,7 +363,7 @@ export function buildRows(
     const platformUnavailable = rec.macOnly && process.platform !== 'darwin';
     const installedForRec = installedArgs[rec.name];
     const drift = alreadyInstalled && installedForRec !== undefined
-      ? missingRecommendedArgs(installedForRec, rec.args)
+      ? missingRecommendedArgs(installedForRec, rec.args ?? [])
       : [];
     rows.push({
       kind: 'recommended',
@@ -449,6 +466,8 @@ async function applyRecommendedArgs(
     command: typeof existing?.['command'] === 'string' ? existing['command'] : rec.command,
     args: [...args],
     env,
+    url: rec.url,
+    bearerTokenEnvVar: rec.bearerTokenEnvVar,
     startupTimeoutMs: rec.startupTimeoutMs,
     capabilities: rec.capabilities,
   });
@@ -791,7 +810,7 @@ async function openBrowserOptionsMenu(
     return;
   }
 
-  const installedArgs = readInstalledRecommendedArgs()[rec.name] ?? rec.args;
+  const installedArgs = readInstalledRecommendedArgs()[rec.name] ?? rec.args ?? [];
   let options: BrowserRuntimeOptions = parseBrowserOptions(installedArgs);
   const skillsState = await loadUpstreamSkillsState();
 
@@ -962,14 +981,37 @@ function toServerConfig(
   rec: McpRecommendation,
   args: readonly string[],
   env: Record<string, string> | undefined,
-): {
-  transport: 'stdio';
-  command: string;
-  args: string[];
-  env?: Record<string, string>;
-  startupTimeoutMs?: number;
-  capabilities?: string[];
-} {
+):
+  | {
+      transport: 'stdio';
+      command: string;
+      args: string[];
+      env?: Record<string, string>;
+      startupTimeoutMs?: number;
+      capabilities?: string[];
+    }
+  | {
+      transport: 'http';
+      url: string;
+      bearerTokenEnvVar?: string;
+      startupTimeoutMs?: number;
+      capabilities?: string[];
+    } {
+  if (rec.url !== undefined) {
+    const httpConfig: {
+      transport: 'http';
+      url: string;
+      bearerTokenEnvVar?: string;
+      startupTimeoutMs?: number;
+      capabilities?: string[];
+    } = { transport: 'http', url: rec.url };
+    if (rec.bearerTokenEnvVar !== undefined) {
+      httpConfig.bearerTokenEnvVar = rec.bearerTokenEnvVar;
+    }
+    if (rec.startupTimeoutMs !== undefined) httpConfig.startupTimeoutMs = rec.startupTimeoutMs;
+    if (rec.capabilities !== undefined) httpConfig.capabilities = rec.capabilities;
+    return httpConfig;
+  }
   const config: {
     transport: 'stdio';
     command: string;
@@ -977,7 +1019,7 @@ function toServerConfig(
     env?: Record<string, string>;
     startupTimeoutMs?: number;
     capabilities?: string[];
-  } = { transport: 'stdio', command: rec.command, args: [...args] };
+  } = { transport: 'stdio', command: rec.command ?? '', args: [...args] };
   if (rec.startupTimeoutMs !== undefined) config.startupTimeoutMs = rec.startupTimeoutMs;
   if (rec.capabilities !== undefined) config.capabilities = rec.capabilities;
   if (env !== undefined && Object.keys(env).length > 0) config.env = env;
@@ -994,7 +1036,7 @@ async function installMcp(host: SlashCommandHost, rec: McpRecommendation): Promi
   try {
     // For MCPs that require a local clone (gitUrl), clone or update the repo
     // and resolve {INSTALL_DIR} placeholders in args and env.
-    let resolvedArgs = rec.args;
+    let resolvedArgs: string[] = rec.args ?? [];
     let resolvedEnv = rec.env;
     if (rec.gitUrl !== undefined) {
       const installDir = join(getDataDir(), 'mcp', rec.name);
@@ -1018,6 +1060,8 @@ async function installMcp(host: SlashCommandHost, rec: McpRecommendation): Promi
       command: rec.command,
       args: resolvedArgs,
       env: resolvedEnv,
+      url: rec.url,
+      bearerTokenEnvVar: rec.bearerTokenEnvVar,
       startupTimeoutMs: rec.startupTimeoutMs,
       capabilities: rec.capabilities,
     });
@@ -1059,7 +1103,7 @@ async function updateRecommendedMcp(
     return;
   }
   const installedArgs = readInstalledRecommendedArgs()[rec.name] ?? [];
-  const drift = missingRecommendedArgs(installedArgs, rec.args);
+  const drift = missingRecommendedArgs(installedArgs, rec.args ?? []);
   const confirmed = await confirmAction(
     host,
     t('mcp.update_confirm', { name: rec.displayName, count: drift.length }),
@@ -1221,9 +1265,12 @@ export async function uninstallMcp(host: SlashCommandHost, name: string): Promis
 
 interface McpConfigEntry {
   name: string;
-  command: string;
-  args: string[];
+  command?: string;
+  args?: string[];
   env?: Record<string, string>;
+  /** Remote (HTTP) servers: set instead of `command`/`args`. */
+  url?: string;
+  bearerTokenEnvVar?: string;
   startupTimeoutMs?: number;
   capabilities?: string[];
 }
@@ -1323,9 +1370,19 @@ async function writeMcpConfig(
     existing !== null && typeof existing === 'object' && !Array.isArray(existing)
       ? { ...(existing as Record<string, unknown>) }
       : {};
-  config['transport'] = 'stdio';
-  config['command'] = entry.command;
-  config['args'] = entry.args;
+  if (entry.url !== undefined) {
+    config['transport'] = 'http';
+    config['url'] = entry.url;
+    config['bearerTokenEnvVar'] = entry.bearerTokenEnvVar;
+    config['command'] = undefined;
+    config['args'] = undefined;
+  } else {
+    config['transport'] = 'stdio';
+    config['command'] = entry.command;
+    config['args'] = entry.args;
+    config['url'] = undefined;
+    config['bearerTokenEnvVar'] = undefined;
+  }
   if (entry.startupTimeoutMs !== undefined) {
     config['startupTimeoutMs'] = entry.startupTimeoutMs;
   }

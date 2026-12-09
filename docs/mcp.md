@@ -62,10 +62,35 @@ free; mutating MCP tools go through the normal permission policy.
 
 ## Built-in recommendations
 
-`/mcp` offers two servers you can install with Enter: **Chrome DevTools**
-(`npx chrome-devtools-mcp@latest`) and **ScreamLife** (decision memory). The
+`/mcp` offers three servers you can install with Enter: **Chrome DevTools**
+(`npx chrome-devtools-mcp@latest`), **ScreamLife** (decision memory), and
+**Floo** (remote). The
 entry written to `~/.scream-code/mcp.json` is a normal entry — you can edit it by
 hand afterwards; the panel only reads it back to detect drift.
+
+Floo is a remote Streamable HTTP server, so there is nothing to launch locally:
+Floo - build and run production web apps with your agent: hosting, Postgres,
+auth, scheduled jobs and storage, managed through MCP. Installing it writes
+this entry, and scream-code sends the token from the `FLOO_KEY` environment
+variable as the `Authorization: Bearer` header at connection time (the token
+itself is never written to the file):
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "transport": "http",
+      "url": "https://api.getfloo.com/mcp",
+      "bearerTokenEnvVar": "FLOO_KEY"
+    }
+  }
+}
+```
+
+Set `FLOO_KEY` to your Floo API key before starting scream-code. See
+https://getfloo.com/docs/guides/mcp for the Floo MCP guide. Once connected,
+enable its tools with `DiscoverMcpTools({ server: "floo" })`, for example to
+list your apps with `mcp__floo__list_apps`.
 
 The Chrome DevTools launch args are chosen, not arbitrary:
 
