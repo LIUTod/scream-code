@@ -57,12 +57,14 @@
 
 SC CODE (Scream Code) comes as a command line and as a desktop app. Both use the same engine and the same `~/.scream-code` home, so sessions, memory, skills and the background service are shared between them.
 
+Latest desktop release: **[v0.22.1](https://github.com/LIUTod/scream-code/releases/tag/v0.22.1)** (2026-12-10).
+
 | | Get it | Runs on |
 | --- | --- | --- |
 | **Command line** | `npm install -g scream-code` | macOS, Windows, Linux (Node.js >= 22.19) |
-| **macOS desktop** | one command, below (or [`SCCODE-V<version>-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/latest)) | Apple silicon |
-| **Windows desktop** | [`SCCODE-V<version>-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/latest) | Windows 10 / 11, x64 |
-| **Linux desktop** | [`SCCODE-V<version>-LINUX.deb`](https://github.com/LIUTod/scream-code/releases/latest) | Debian / Ubuntu, x64 |
+| **macOS desktop** | one command, below (or [`SCCODE-V0.22.1-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/download/v0.22.1/SCCODE-V0.22.1-MAC.dmg)) | Apple silicon |
+| **Windows desktop** | [`SCCODE-V0.22.1-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/download/v0.22.1/SCCODE-V0.22.1-WINDOWS.exe) | Windows 10 / 11, x64 |
+| **Linux desktop** | [`SCCODE-V0.22.1-LINUX.deb`](https://github.com/LIUTod/scream-code/releases/download/v0.22.1/SCCODE-V0.22.1-LINUX.deb) | Debian / Ubuntu, x64 |
 
 Desktop installers are attached to each release on the [Releases](https://github.com/LIUTod/scream-code/releases) page.
 
