@@ -57,12 +57,14 @@
 
 SC CODE（Scream Code）有命令行和桌面应用两种形态。两者用同一个引擎、同一个 `~/.scream-code` 家目录：会话、记忆、技能和后台服务彼此共用。
 
+桌面版最新版本：**[v0.22.1](https://github.com/LIUTod/scream-code/releases/tag/v0.22.1)**（2026-12-10）。
+
 | | 获取 | 运行环境 |
 | --- | --- | --- |
 | **命令行** | `npm install -g scream-code` | macOS、Windows、Linux（Node.js >= 22.19） |
-| **macOS 桌面版** | 一行命令，见下方（或 [`SCCODE-V<版本>-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/latest)） | Apple 芯片 |
-| **Windows 桌面版** | [`SCCODE-V<版本>-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/latest) | Windows 10 / 11，x64 |
-| **Linux 桌面版** | [`SCCODE-V<版本>-LINUX.deb`](https://github.com/LIUTod/scream-code/releases/latest) | Debian / Ubuntu，x64 |
+| **macOS 桌面版** | 一行命令，见下方（或 [`SCCODE-V0.22.1-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/download/v0.22.1/SCCODE-V0.22.1-MAC.dmg)） | Apple 芯片 |
+| **Windows 桌面版** | [`SCCODE-V0.22.1-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/download/v0.22.1/SCCODE-V0.22.1-WINDOWS.exe) | Windows 10 / 11，x64 |
+| **Linux 桌面版** | [`SCCODE-V0.22.1-LINUX.deb`](https://github.com/LIUTod/scream-code/releases/download/v0.22.1/SCCODE-V0.22.1-LINUX.deb) | Debian / Ubuntu，x64 |
 
 桌面版安装包随每个版本发布在 [Releases](https://github.com/LIUTod/scream-code/releases) 页面。
 
