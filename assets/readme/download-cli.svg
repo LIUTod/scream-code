@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="44" viewBox="0 0 156 44" role="img" aria-label="CLI">
+  <rect x="0.5" y="0.5" width="155" height="43" rx="9" fill="#151517" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="#95f553" transform="translate(4 0) skewX(-12)"><rect x="26.4" y="12.0" width="3.4" height="3.4" rx="0.6"/><rect x="26.4" y="16.2" width="3.4" height="3.4" rx="0.6"/><rect x="18.0" y="20.4" width="3.4" height="3.4" rx="0.6"/><rect x="26.4" y="20.4" width="3.4" height="3.4" rx="0.6"/><rect x="34.8" y="20.4" width="3.4" height="3.4" rx="0.6"/><rect x="22.2" y="24.6" width="3.4" height="3.4" rx="0.6"/><rect x="26.4" y="24.6" width="3.4" height="3.4" rx="0.6"/><rect x="30.6" y="24.6" width="3.4" height="3.4" rx="0.6"/><rect x="26.4" y="28.8" width="3.4" height="3.4" rx="0.6"/></g>
+  <text x="50" y="20" fill="#fafafa" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">CLI</text>
+  <text x="50" y="34" fill="#a1a1aa" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">npm install -g</text>
+</svg>
