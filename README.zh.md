@@ -10,14 +10,14 @@
 <p align="center"><b>装在你自己电脑上的 7×24 编程 Agent。</b><br/>有问题交给他。你去忙，他接着干。数据不出本机。企业级安全。</p>
 
 <p align="center">
-  <a href="https://github.com/LIUTod/scream-code/releases/download/v0.22.2/SCCODE-V0.22.2-MAC.dmg"><img src="assets/readme/download-macos.svg" alt="macOS 下载" height="44" /></a>
-  <a href="https://github.com/LIUTod/scream-code/releases/download/v0.22.2/SCCODE-V0.22.2-WINDOWS.exe"><img src="assets/readme/download-windows.svg" alt="Windows 下载" height="44" /></a>
-  <a href="https://github.com/LIUTod/scream-code/releases/download/v0.22.2/SCCODE-V0.22.2-LINUX.deb"><img src="assets/readme/download-linux.svg" alt="Linux 下载" height="44" /></a>
+  <a href="https://github.com/LIUTod/scream-code/releases/download/v0.22.3/SCCODE-V0.22.3-MAC.dmg"><img src="assets/readme/download-macos.svg" alt="macOS 下载" height="44" /></a>
+  <a href="https://github.com/LIUTod/scream-code/releases/download/v0.22.3/SCCODE-V0.22.3-WINDOWS.exe"><img src="assets/readme/download-windows.svg" alt="Windows 下载" height="44" /></a>
+  <a href="https://github.com/LIUTod/scream-code/releases/download/v0.22.3/SCCODE-V0.22.3-LINUX.deb"><img src="assets/readme/download-linux.svg" alt="Linux 下载" height="44" /></a>
   <a href="#命令行"><img src="assets/readme/download-cli.svg" alt="命令行安装" height="44" /></a>
 </p>
 
 <p align="center">
-  桌面版 <a href="https://github.com/LIUTod/scream-code/releases/tag/v0.22.2"><b>v0.22.2</b></a>（2026-12-12）·
+  桌面版 <a href="https://github.com/LIUTod/scream-code/releases/tag/v0.22.3"><b>v0.22.3</b></a>（2026-12-15）·
   <a href="README.md">English</a> · 简体中文 ·
   <a href="https://scream.chat">scream.chat</a>
 </p>
@@ -54,9 +54,9 @@
 
 | | 安装包 | 运行环境 |
 | --- | --- | --- |
-| **macOS** | [`SCCODE-V0.22.2-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/download/v0.22.2/SCCODE-V0.22.2-MAC.dmg)，或用下面一行命令 | Apple 芯片 |
-| **Windows** | [`SCCODE-V0.22.2-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/download/v0.22.2/SCCODE-V0.22.2-WINDOWS.exe) | Windows 10 / 11，x64 |
-| **Linux** | [`SCCODE-V0.22.2-LINUX.deb`](https://github.com/LIUTod/scream-code/releases/download/v0.22.2/SCCODE-V0.22.2-LINUX.deb) | Debian / Ubuntu，x64 |
+| **macOS** | [`SCCODE-V0.22.3-MAC.dmg`](https://github.com/LIUTod/scream-code/releases/download/v0.22.3/SCCODE-V0.22.3-MAC.dmg)，或用下面一行命令 | Apple 芯片 |
+| **Windows** | [`SCCODE-V0.22.3-WINDOWS.exe`](https://github.com/LIUTod/scream-code/releases/download/v0.22.3/SCCODE-V0.22.3-WINDOWS.exe) | Windows 10 / 11，x64 |
+| **Linux** | [`SCCODE-V0.22.3-LINUX.deb`](https://github.com/LIUTod/scream-code/releases/download/v0.22.3/SCCODE-V0.22.3-LINUX.deb) | Debian / Ubuntu，x64 |
 | **命令行** | `npm install -g scream-code` | Node.js >= 22.19 |
 
 macOS 一行命令安装（推荐，不会弹安全提示）：
